@@ -32,9 +32,10 @@ Drop a match video into the app and draw a box around the on-screen scoreboard. 
 ## Features
 
 - **Automatic goal detection** from the scoreboard — works with any broadcast layout (you draw one box around the whole scoreboard and can check it with **Test reading**).
+- **Fast detection:** the scoreboard is read again only when the score digits change (plus a safety check every few seconds), so a whole match is scanned several times faster than before, with the same accuracy. **Settings → Detection speed** has three optional extras, all off by default: a longer safety interval (about 1.5× faster in our tests), hardware video decoding and using several processor cores (these two often give no gain, and several cores can even be slower). The Detect window shows an estimated time before the scan and the time left while it runs.
 - **Careful with real matches:** the app copes with replays that hide the scoreboard (the missing goals are added and marked ⚠ with an estimated time), operator corrections, cancelled goals and misread digits, and tells you at the end whether every goal in the score is accounted for. A detailed report is saved for each detection.
-- **Precise manual editing:** drag the clip handles, nudge by ±0.5 s (click & hold to repeat), zoom the timeline, scrub by dragging the yellow cursor, with the mouse wheel or with the ← / → keys.
-- **Reorder goals** by drag & drop, double-click to play a clip, add clips the app missed.
+- **Precise manual editing:** drag the clip handles, nudge by ±0.5 s (click & hold to repeat), zoom the timeline, scrub by dragging the yellow cursor, with the mouse wheel or with the ← / → keys, and **right-click** the timeline to move the whole clip there (its start lands exactly on the cursor and its length is kept).
+- **Reorder goals** by drag & drop, double-click to play a clip, add clips the app missed (**+ Add clip** starts exactly at the playhead) and **duplicate** a clip to cut a second angle of the same moment.
 - **Undo / Redo** and **saved sessions** — pick up your editing exactly where you left off.
 - **Export your way:** each goal separately, one combined video, or both. Automatic quality, or choose resolution, bitrate, codec and frame rate.
 - **Transitions:** none, fade through black, or dissolve.
@@ -42,6 +43,7 @@ Drop a match video into the app and draw a box around the on-screen scoreboard. 
 - **Live progress:** while detecting goals you see the goals found so far and how far into the video the app has got — press **Stop** to keep what was found. Exporting shows which goal is being processed.
 - **Video information:** click the **Video info** button (or press `Ctrl+I`) for duration, resolution, frame rate, codecs, bitrate and more.
 - **Presets, themes, custom shortcuts:** dark (default) or light theme, every shortcut can be changed, settings can be saved as presets.
+- **One window only:** starting the app a second time just brings the open window to the front.
 - **Offline & private:** your videos never leave your PC.
 
 <p align="center"><img src="docs/02_trim.gif" width="680" alt="Trim clips with the handles"></p>
@@ -89,6 +91,7 @@ All shortcuts can be changed in **Settings → Shortcuts**.
 
 - The scoreboard on TV usually updates a little *after* the goal, so clips start 20 s before the detected score change by default. Change this in Settings.
 - If goals are missed or wrong, use **Test reading** to check the scoreboard box, read the detection summary (⚠ marks goals whose time is only estimated) and add or adjust clips manually.
+- Detection time depends on your PC and on how often the scoreboard is hidden (replays): while it is hidden every second is read. If detection feels slow, try the longer safety interval in **Settings → Detection speed**. A full 75-minute match takes roughly 20 minutes on a mid-range PC.
 - Dissolve transitions with 50+ clips can be slow; *Fade through black* is much lighter.
 
 ## Frequently asked questions
